@@ -1,0 +1,30 @@
+name: feature_request
+description: Propor uma melhoria ou funcionalidade
+title: "[feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema que a proposta resolve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+  - type: checkboxes
+    id: policy
+    attributes:
+      label: Política do projeto
+      options:
+        - label: A proposta respeita a política offline (sem coleta online, telemetria ou APIs externas em runtime).
+          required: true
+        - label: A proposta considera o licenciamento MIT estrito das dependências.
+          required: true

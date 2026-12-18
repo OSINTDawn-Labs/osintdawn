@@ -1,0 +1,53 @@
+name: bug_report
+description: Reportar um defeito no OSINTDawn
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado pelo relato. **Não inclua dados sensíveis, evidências reais ou segredos.**
+        Falhas de segurança devem ser reportadas de forma privada conforme SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Versão do OSINTDawn
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Plataforma
+      placeholder: "Linux Mint 22, Ubuntu 24.04, Windows 11, macOS 15…"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Abra …
+        2. Clique em …
+        3. Observe …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento esperado
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportamento observado (logs sanitizados)
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmação
+      options:
+        - label: Verifiquei que não há dados pessoais ou segredos neste relato.
+          required: true

@@ -1,0 +1,41 @@
+requirement,description,module,test_evidence,status
+FR-001,"App desktop offline, sem conexões externas em runtime",backend/server.mjs; scripts/offline-check.mjs,tests/integration/api.test.mjs; offline-check,IMPLEMENTED
+FR-002,"Workspaces independentes, lock e isolamento",workspace-service,tests/unit/workspace-service.test.mjs,IMPLEMENTED
+FR-003,"Casos completos com escopo, finalidade e prazos",crud-services; schemas,tests/unit/domain-services.test.mjs,IMPLEMENTED
+FR-004,Fontes e proveniência,crud-services; schemas,tests/unit/domain-services.test.mjs,IMPLEMENTED
+FR-005,Importação segura e cofre de evidências,evidence-service; imports/inspect,tests/unit/evidence.test.mjs,IMPLEMENTED
+FR-006,SHA-256 e verificação,object-vault; evidence-service,tests/unit/evidence.test.mjs,IMPLEMENTED
+FR-007,Cadeia de custódia e manifestos,custody-chain; backup-service,tests/unit/evidence.test.mjs; backup.test.mjs,IMPLEMENTED
+FR-008,Entidades e aliases,crud-services; schemas,tests/unit/domain-services.test.mjs,IMPLEMENTED
+FR-009,Relações com validação de extremidades e fontes,relationships service,tests/unit/domain-services.test.mjs,IMPLEMENTED
+FR-010,Separar observação/reportado/inferência/hipótese/avaliação/conclusão,claims.classification (enum),tests/unit/domain-services.test.mjs,IMPLEMENTED
+FR-011,Markdown seguro,shared/markdown.mjs,tests/unit/markdown.test.mjs,IMPLEMENTED
+FR-012,Wikilinks e backlinks,notes-service,tests/unit/notes.test.mjs,IMPLEMENTED
+FR-013,Mapas mentais,mindmaps schema; canvas UI,sem teste automatizado de UI,PARTIAL
+FR-014,Whiteboard,whiteboards schema; canvas UI,sem teste automatizado de UI,PARTIAL
+FR-015,Grafo relacional (Link Analysis),frontend graph.js; relationships,validação manual em navegador,PARTIAL
+FR-016,Timeline,events service; timeline UI,tests/unit/domain-services.test.mjs,IMPLEMENTED
+FR-017,Matriz de evidências e ACH,claims/hypotheses services,tests/unit/domain-services.test.mjs,IMPLEMENTED
+FR-018,Importação CSV/XLSX,dataset-service,tests/unit/datalab.test.mjs,IMPLEMENTED
+FR-019,Exportação CSV/XLSX,dataset-service,tests/unit/datalab.test.mjs,IMPLEMENTED
+FR-020,JSON/JSONL,dataset-service,tests/unit/datalab.test.mjs,IMPLEMENTED
+FR-021,Deduplicação revisável,evidence.duplicateOf; dataset report,tests/unit/evidence.test.mjs; datalab.test.mjs,IMPLEMENTED
+FR-022,Busca global,search-service,tests/unit/search.test.mjs,IMPLEMENTED
+FR-023,Extração documental apenas de formatos aprovados,inspect; dataset-service,tests/unit/datalab.test.mjs,PARTIAL
+FR-024,Relatório referenciado,reports-service,tests/unit/reports-governance.test.mjs,IMPLEMENTED
+FR-025,Exportação PDF/DOCX/ODT,não implementado,—,BLOCKED
+FR-026,Snapshot imutável de relatório,reports-service,tests/unit/reports-governance.test.mjs,IMPLEMENTED
+FR-027,Auditoria,audit-service,tests/unit/audit.test.mjs,IMPLEMENTED
+FR-028,Backup e restore completos,backup-service,tests/unit/backup.test.mjs,IMPLEMENTED
+FR-029,Criptografia e bloqueio,crypto; workspace-service,tests/unit/crypto.test.mjs; workspace-service.test.mjs,IMPLEMENTED
+FR-030,Governança e retenção,governance-service,tests/unit/reports-governance.test.mjs,IMPLEMENTED
+FR-031,Diagnóstico local,diagnostics-service,tests/unit/reports-governance.test.mjs,IMPLEMENTED
+FR-032,Atualização offline assinada,não implementado,—,BLOCKED
+FR-033,Exportação completa do workspace,backup-service (pacote) ,tests/unit/backup.test.mjs,PARTIAL
+FR-034,Reindexação e reparo,search.rebuild; WAL tail recovery,tests/unit/search.test.mjs; store.test.mjs,PARTIAL
+FR-035,Onboarding,fluxo de criação de workspace na UI,validação manual,PARTIAL
+FR-036,Inventário de dependências e licenças,scripts/license-audit.mjs; SBOM,licenses/dependency-audit.json,IMPLEMENTED
+FR-037,Importação/visualização de DNS/WHOIS fornecidos,não implementado,—,NOT IMPLEMENTED
+FR-038,Relatório de integridade e custódia,audit + custody + diagnostics,tests/unit/*,IMPLEMENTED
+FR-039,Rollback e recuperação de operações falhas,store transaction; backup restore,tests/unit/store.test.mjs; backup.test.mjs,IMPLEMENTED
+FR-040,Import/export dos formatos nativos documentados,reports MD/HTML/JSON; dataset CSV/XLSX; backup,tests/unit/*,PARTIAL

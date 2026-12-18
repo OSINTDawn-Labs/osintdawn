@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capacidade mínima: janela principal, sem plugins e sem acesso a arquivos pela webview.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

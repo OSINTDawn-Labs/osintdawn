@@ -34,3 +34,17 @@ gravados no repositório. Até que o proprietário copie os originais para
 
 Para ativar a marca oficial: copie os dois arquivos para `source/` com os nomes
 canônicos acima, execute `npm run build` e recarregue a aplicação.
+
+## Ativar a marca oficial (um comando)
+
+Quando os arquivos originais estiverem acessíveis em qualquer pasta:
+
+```bash
+node scripts/install-brand.mjs /caminho/para/as/imagens
+npm run build
+```
+
+O instalador aceita `logo com tipografia.webp` e `logo sem tipografia.webp`
+(ou os nomes canônicos), valida cabeçalho WebP, dimensões e canal alpha, copia
+os originais byte a byte (sem reencode) e grava os nomes canônicos esperados
+pelo build. Nada é redesenhado.

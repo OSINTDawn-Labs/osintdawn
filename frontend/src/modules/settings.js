@@ -101,6 +101,20 @@ export function SettingsView() {
         : null}
     </div>
 
+    <div className="panel brand-about">
+      <div className="brand-about-head">
+        <div className="brand-about-mark" aria-hidden="true">O</div>
+        <div>
+          <div className="brand-about-wordmark">OSINT<span>Dawn</span></div>
+          <div className="muted">Local Intelligence &amp; Knowledge Workstation</div>
+        </div>
+      </div>
+      <div className="palette" aria-label="Paleta oficial">
+        ${[['#245BFF','Azul elétrico'],['#00E5FF','Ciano'],['#00D6C9','Turquesa'],['#00F5B8','Verde aurora'],['#925CFF','Violeta'],['#FFC247','Dourado aurora']].map(
+          ([color, name]) => html`<span className="swatch" key=${color}><i style=${{ background: color }}></i>${name}</span>`,
+        )}
+      </div>
+    </div>
     <div className="panel">
       <h3>Sobre</h3>
       <p>OSINTDawn v${app.status?.appVersion} · Local Intelligence & Knowledge Workstation.</p>

@@ -23,7 +23,7 @@ export function Sidebar({ app, locked }) {
     <div className="sidebar-brand">
       <${BrandMark} compact=${true} />
       <div className="sidebar-brand-text">
-        <strong>OSINTDawn</strong>
+        <strong>OSINT<span>Dawn</span></strong>
         <small>${t('app.tagline')}</small>
       </div>
     </div>

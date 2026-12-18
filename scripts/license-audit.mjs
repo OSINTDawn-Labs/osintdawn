@@ -95,7 +95,18 @@ const report = {
 };
 
 fs.mkdirSync(path.join(root, 'licenses'), { recursive: true });
-fs.writeFileSync(path.join(root, 'licenses', 'dependency-audit.json'), `${JSON.stringify(report, null, 2)}\n`);
+// Keep the artifact reproducible: only the timestamp may differ between runs.
+const auditFile = path.join(root, 'licenses', 'dependency-audit.json');
+const stripTime = (r) => JSON.stringify({ ...r, generatedAt: undefined });
+let previous = null;
+try {
+  previous = JSON.parse(fs.readFileSync(auditFile, 'utf8'));
+} catch {
+  previous = null;
+}
+if (!previous || stripTime(previous) !== stripTime(report)) {
+  fs.writeFileSync(auditFile, `${JSON.stringify(report, null, 2)}\n`);
+}
 
 // Archive the exact license texts of every approved package.
 const licensesDir = path.join(root, 'LICENSES');

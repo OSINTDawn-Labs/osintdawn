@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Generates a CycloneDX 1.5 SBOM from the dependency audit and lockfile. */
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,6 +10,11 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 const lock = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8'));
 const auditPath = path.join(root, 'licenses', 'dependency-audit.json');
 const audit = fs.existsSync(auditPath) ? JSON.parse(fs.readFileSync(auditPath, 'utf8')) : null;
+
+function deterministicUuid(seed) {
+  const hex = createHash('sha256').update(seed).digest('hex');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-5${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
+}
 
 const components = [];
 for (const [key, entry] of Object.entries(lock.packages ?? {})) {
@@ -31,10 +37,9 @@ for (const [key, entry] of Object.entries(lock.packages ?? {})) {
 const sbom = {
   bomFormat: 'CycloneDX',
   specVersion: '1.5',
-  serialNumber: `urn:uuid:${crypto.randomUUID()}`,
+  serialNumber: `urn:uuid:${deterministicUuid(`osintdawn@${pkg.version}`)}`,
   version: 1,
   metadata: {
-    timestamp: new Date().toISOString(),
     tools: [{ vendor: 'OSINTDawn', name: 'generate-sbom', version: pkg.version }],
     component: {
       type: 'application',

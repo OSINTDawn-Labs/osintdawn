@@ -1,10 +1,9 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:e6d5dcb2-977d-45f4-a2cb-a6e452eae555",
+  "serialNumber": "urn:uuid:1f7b5251-f17f-522f-aee4-2f10002bc23a",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-18T18:25:04.158Z",
     "tools": [
       {
         "vendor": "OSINTDawn",
